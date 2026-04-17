@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    /* Global noise overlay */
+    position: relative;
+    background-color: theme('colors.background');
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    filter: url(#noiseFilter);
+  }
+}
+
+@layer utilities {
+  .clip-text-gradient {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-textLight to-accent/80;
+  }
+}
+
+@layer components {
+  /* Magnetic Button Reset */
+  .btn-magnetic {
+    @apply relative overflow-hidden inline-flex items-center justify-center font-sans font-medium rounded-full cursor-pointer transition-all duration-300;
+  }
+  
+  .btn-magnetic::before {
+    content: '';
+    @apply absolute inset-0 bg-accent translate-y-full rounded-b-[100%] transition-transform duration-500 ease-in-out;
+    z-index: -1;
+  }
+  
+  .btn-magnetic:hover::before {
+    @apply translate-y-0 rounded-b-none;
+  }
+  
+  .btn-primary {
+    @apply bg-surface text-textLight border border-white/10 px-8 py-3.5 hover:scale-[1.03] hover:border-accent/30;
+    transition-timing-function: theme('transitionTimingFunction.magnetic');
+  }
+  
+  .glass-card {
+    @apply bg-surface/50 backdrop-blur-md border border-white/5 rounded-[2rem] shadow-xl;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Hide scrollbar for clean aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: theme('colors.background');
+}
+::-webkit-scrollbar-thumb {
+  background: theme('colors.surfaceHover');
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: theme('colors.accent');
+}
